@@ -19,8 +19,7 @@ public final class LegoAndBeer {
     }
   }
 
-  public static void printReceipt(List<Article> articles) {
-    Objects.requireNonNull(articles);
+  static void printReceipt(List<Article> articles) {
     var total = 0L;
     for (var article : articles) {
       total += switch (article) {
