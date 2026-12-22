@@ -20,14 +20,13 @@ public final class LegoAndBeer {
   }
 
   static void printReceipt(List<Article> articles) {
-    var total = 0L;
-    for (var article : articles) {
-      total += switch (article) {
-        case Lego(var quantity, var name) -> quantity * name.length() * 20L;
-        case Beer(var quantity, var kind) when kind == BeerKind.BLONDE -> quantity;
-        case Beer(var quantity, var _) -> quantity * 3L;
-      };
-    }
+    var total = articles.stream()
+        .mapToLong(article -> switch (article) {
+          case Lego(var quantity, var name) -> quantity * name.length() * 20L;
+          case Beer(var quantity, var kind) when kind == BeerKind.BLONDE -> quantity;
+          case Beer(var quantity, var _) -> quantity * 3L;
+        })
+        .sum();
     IO.println("sum: " + total);
   }
 
